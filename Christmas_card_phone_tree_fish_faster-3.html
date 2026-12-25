@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="A Christmas greeting card for phones with falling snowflakes and a glowing tree. Tapping the button lights up the tree and shows a warm wish.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--a:#081821;--b:#102a26;--card:rgba(4,20,26,.82);--gold:#e6c77e;--line:#b99d5b;--text:#e9ecdf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(145deg,var(--a),var(--b) 45%,var(--a));color:var(--text);font-family:'Noto Serif',serif;display:grid;place-items:center;overflow:auto;text-align:center}
+main{width:min(90vw,620px);min-height:calc(100svh - 150px);box-sizing:border-box;padding:58px 22px 250px;border:1px solid var(--line);border-radius:34px;background:var(--card);box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;margin:26px auto}
+h1{margin:8px 0 20px;font:400 clamp(1.8rem,8vw,2.4rem)/1.6 Pacifico,cursive;color:var(--gold)}
+.small{margin:0 0 4px;font-size:.72rem;letter-spacing:.18em;opacity:.85}
+.box{position:relative;display:inline-block;margin:12px 0 28px}
+.box i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 4px var(--c);opacity:0;animation:blink 1.4s ease-in-out infinite alternate}
+.on .box i{opacity:1}
+@keyframes blink{to{filter:brightness(.55)}}
+.tree{font-size:8.6rem;line-height:1.2;filter:drop-shadow(0 0 14px rgba(230,199,126,.3));transition:filter .5s}
+.on .tree{filter:drop-shadow(0 0 12px #ffd977) drop-shadow(0 0 38px #ffb52e)}
+#wish{display:none;font-size:clamp(1rem,4vw,1.2rem);line-height:2.1;color:var(--gold);margin-top:22px}
+#wish p{margin:0}
+#wish .end{font-size:1.35rem;margin-top:18px}
+.on #wish{display:block}
+button{font:400 1rem 'Noto Serif',serif;border:0;border-radius:99px;padding:18px 34px;background:#c4a55e;color:#10201c;min-height:56px;cursor:pointer;margin:8px 0 4px}
+.flake{position:fixed;top:-40px;color:#fff;opacity:.65;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(25px,110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 0 3px #9fc4ff) drop-shadow(0 0 14px #5b86e0)}
+@media(max-height:700px){main{min-height:620px;padding-top:34px;padding-bottom:210px}}
+</style>
+</head>
+<body>
+<main id="card">
+<p class="small">A LITTLE CHRISTMAS MAGIC</p>
+<h1>Merry Christmas</h1>
+<div class="box"><div class="tree" role="img" aria-label="Christmas tree">🎄</div><i style="left:32%;top:23%;--c:#ff4d4d;animation-delay:0s"></i><i style="left:64%;top:39%;--c:#ffe45c;animation-delay:0.3s"></i><i style="left:21%;top:52%;--c:#4de1ff;animation-delay:0.6s"></i><i style="left:73%;top:66%;--c:#ff6fd0;animation-delay:0.9s"></i><i style="left:37%;top:79%;--c:#8dff6a;animation-delay:1.2s"></i></div>
+<button id="btn">Turn on the lights ✨</button>
+<div id="wish" aria-live="polite"><p>May your days be warm,<br>your heart be peaceful,<br>and your wishes find their way to you.</p><p class="end">Merry Christmas ♡</p></div>
+</main>
+<script>
+for(let i=0;i<35;i++){
+  const f=document.createElement('span');
+  f.className='flake';f.textContent='❄';f.setAttribute('aria-hidden','true');
+  f.style.left=Math.random()*100+'vw';
+  f.style.fontSize=10+Math.random()*18+'px';
+  f.style.animationDuration=7+Math.random()*9+'s';
+  f.style.animationDelay=-Math.random()*16+'s';
+  document.body.appendChild(f);
+}
+const card=document.getElementById('card'),btn=document.getElementById('btn');
+btn.onclick=()=>{btn.textContent=card.classList.toggle('on')?'Turn off the lights':'Turn on the lights ✨';};
+</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<script>
+(()=>{
+const c=document.getElementById('sky'),g=c.getContext('2d');
+function fin(t,a,b,a0,a1,len,phase,alpha){
+  const n=28,tips=[];
+  for(let i=0;i<=n;i++){
+    const u=i/n,bx=a[0]+(b[0]-a[0])*u,by=a[1]+(b[1]-a[1])*u;
+    const w=Math.sin(t*2.2-u*6+phase);
+    const ang=a0+(a1-a0)*u+w*.09;
+    const L=len(u)*(1+.05*Math.sin(u*38+t*3)+.04*w);
+    tips.push([bx,by,bx+Math.cos(ang)*L,by+Math.sin(ang)*L]);
+  }
+  const m=tips[n/2];
+  const gr=g.createLinearGradient(m[0],m[1],m[2],m[3]);
+  gr.addColorStop(0,'rgba(5,6,10,1)');
+  gr.addColorStop(.65,`rgba(14,16,30,${alpha})`);
+  gr.addColorStop(1,`rgba(40,62,130,${alpha*.75})`);
+  g.fillStyle=gr;g.beginPath();g.moveTo(a[0],a[1]);
+  tips.forEach(p=>g.lineTo(p[2],p[3]));
+  g.lineTo(b[0],b[1]);g.closePath();g.fill();
+  g.strokeStyle='rgba(120,160,235,.28)';g.lineWidth=.7;
+  tips.forEach((p,i)=>{if(i%2)return;const s=Math.sin(t*2.2-i*.3+phase)*9;g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo((p[0]+p[2])/2,(p[1]+p[3])/2+s,p[2],p[3]);g.stroke()});
+}
+function fish(t){
+  fin(t,[232,146],[232,172],-1.45,1.45,u=>105+38*Math.sin(u*Math.PI),0,.93);
+  fin(t,[165,137],[232,148],-1.8,-.35,u=>45+65*u,1.5,.9);
+  fin(t,[140,181],[232,170],1.75,.55,u=>48+78*u,3,.9);
+  fin(t,[130,178],[146,182],1.9,1.55,u=>75+25*u,2,.85);
+  g.beginPath();g.moveTo(72,156);
+  g.bezierCurveTo(95,132,150,122,245,148);
+  g.lineTo(245,170);
+  g.bezierCurveTo(175,196,105,192,72,156);
+  const gr=g.createLinearGradient(0,128,0,192);
+  gr.addColorStop(0,'#1b2038');gr.addColorStop(.5,'#06070c');gr.addColorStop(1,'#10121d');
+  g.fillStyle=gr;g.fill();
+  g.strokeStyle='rgba(90,140,255,.35)';g.lineWidth=1;
+  for(let i=0;i<8;i++)for(let j=0;j<4;j++){g.beginPath();g.arc(140+i*12+(j%2)*6,145+j*10,6,-1,1);g.stroke()}
+  g.beginPath();g.moveTo(125,138);g.quadraticCurveTo(140,160,122,182);g.stroke();
+  g.save();g.translate(130,170);g.rotate(Math.sin(t*5)*.25);
+  g.fillStyle='rgba(60,80,140,.55)';g.beginPath();g.ellipse(18,4,22,9,.35,0,7);g.fill();g.restore();
+  g.fillStyle='#8fb6e8';g.beginPath();g.arc(102,151,7.5,0,7);g.fill();
+  g.fillStyle='#000';g.beginPath();g.arc(101,151,5.5,0,7);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(99,149,1.8,0,7);g.fill();
+  g.strokeStyle='#3a4266';g.beginPath();g.moveTo(72,156);g.quadraticCurveTo(82,156,88,163);g.stroke();
+}
+
+let start=null,id=0,hasStarted=false;
+function fly(ms){
+  if(start===null)start=ms;
+  const elapsed=(ms-start)/1000,d=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
+  if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  if(hasStarted && card.classList.contains('on')){
+    // Fish is visible only while the Christmas lights are on.
+    const s=Math.min(W/560,1.05)*.82;
+    const margin=205*s;
+    const leftEdge=-margin, rightEdge=W+margin;
+    const span=rightEdge-leftEdge;
+    const speed=55; // slightly quicker, smooth swimming (CSS pixels per second)
+    const distance=elapsed*speed;
+    const leg=Math.floor(distance/span);
+    const offset=distance%span;
+    const movingLeft=(leg%2===0);
+    const x=movingLeft ? rightEdge-offset : leftEdge+offset;
+    const direction=movingLeft ? 1 : -1;
+    const swimHeight = movingLeft ? H*.60 : H*.48; // keep the first pass; raise the return pass noticeably
+    const y=swimHeight+Math.sin(elapsed*1.15)*3*s;
+    g.save();
+    g.translate(x,y);
+    g.rotate(-.018+Math.sin(elapsed*.8)*.012);
+    g.scale(direction*s,s);
+    g.translate(-195,-165);
+    fish(ms/1000);
+    g.restore();
+  }
+  id=requestAnimationFrame(fly);
+}
+// Keep the animation loop alive after the first reveal, so the fish never freezes.
+id=requestAnimationFrame(fly);
+document.getElementById('btn').addEventListener('click',()=>{
+  if(document.getElementById('card').classList.contains('on'))hasStarted=true;
+});
+})();
+</script>
+</body>
+</html>
